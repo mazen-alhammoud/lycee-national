@@ -1,0 +1,442 @@
+/* ══════════════════════════════════════════
+   Explore Studios Page
+   ══════════════════════════════════════════ */
+
+/* ── Page container ── */
+.ex-page {
+  width: 100%;
+}
+
+/* ── Header ── */
+.ex-header {
+  margin-bottom: 2rem;
+}
+
+.ex-header-badge {
+  display: inline-block;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6366f1;
+  background: rgba(99, 102, 241, 0.08);
+  padding: 4px 12px;
+  border-radius: 100px;
+  margin-bottom: 0.75rem;
+}
+
+.ex-header-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #1e1b4b;
+  letter-spacing: -0.03em;
+  margin: 0 0 0.5rem;
+  line-height: 1.2;
+}
+
+.ex-header-subtitle {
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: #6b7280;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ── Search bar ── */
+.ex-search {
+  position: relative;
+  margin-bottom: 2.5rem;
+}
+
+.ex-search-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  color: #9ca3af;
+  pointer-events: none;
+}
+
+.ex-search-input {
+  width: 100%;
+  padding: 12px 16px 12px 44px;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: #1e1b4b;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(99, 102, 241, 0.12);
+  border-radius: 14px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+
+.ex-search-input::placeholder {
+  color: #9ca3af;
+}
+
+.ex-search-input:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+/* ── Domain sections ── */
+.ex-domains {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.ex-domain {
+  /* each domain block */
+}
+
+.ex-domain-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.ex-domain-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1e1b4b;
+  letter-spacing: -0.025em;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.ex-domain-subtitle {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: #6b7280;
+  margin: 0.25rem 0 0;
+  line-height: 1.4;
+}
+
+.ex-domain-dim {
+  flex-shrink: 0;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 4px 12px;
+  border-radius: 100px;
+  border: 1px solid;
+  white-space: nowrap;
+}
+
+/* ── Studio cards grid ── */
+.ex-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.ex-card {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(99, 102, 241, 0.08);
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.25s ease;
+  outline: none;
+}
+
+.ex-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.12);
+}
+
+.ex-card:focus-visible {
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+}
+
+/* ── Card cover ── */
+.ex-card-cover {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.ex-card-cover-img {
+  width: 100%;
+  height: 100%;
+}
+
+.ex-card-code {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+/* ── Card body ── */
+.ex-card-body {
+  padding: 14px 16px 16px;
+}
+
+.ex-card-title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #1e1b4b;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ══════════════════════════════════════════
+   OVERLAY — Studio detail slide-in
+   ══════════════════════════════════════════ */
+
+.ex-overlay-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  animation: ex-fade-in 0.2s ease;
+}
+
+.ex-overlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 480px;
+  max-width: 100vw;
+  z-index: 101;
+  background: #fff;
+  overflow-y: auto;
+  box-shadow: -8px 0 40px rgba(0, 0, 0, 0.12);
+  animation: ex-slide-in 0.25s ease;
+}
+
+@keyframes ex-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ex-slide-in {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+/* ── Overlay cover ── */
+.ex-overlay-cover {
+  position: relative;
+  height: 220px;
+  background-size: cover;
+  background-position: center;
+}
+
+.ex-overlay-cover-code {
+  position: absolute;
+  bottom: 16px;
+  left: 20px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  padding: 4px 10px;
+  border-radius: 8px;
+}
+
+/* ── Overlay content ── */
+.ex-overlay-content {
+  position: relative;
+  padding: 28px 28px 40px;
+}
+
+.ex-overlay-close {
+  position: absolute;
+  top: -8px;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  color: #6b7280;
+  transition: background 0.15s, color 0.15s;
+  cursor: pointer;
+}
+
+.ex-overlay-close:hover {
+  background: rgba(99, 102, 241, 0.08);
+  color: #1e1b4b;
+}
+
+.ex-overlay-close svg {
+  width: 16px;
+  height: 16px;
+}
+
+.ex-overlay-domain {
+  display: block;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6366f1;
+  margin-bottom: 0.5rem;
+}
+
+.ex-overlay-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1e1b4b;
+  letter-spacing: -0.025em;
+  line-height: 1.35;
+  margin: 0 0 1rem;
+}
+
+.ex-overlay-desc {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: #4b5563;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.ex-overlay-divider {
+  height: 1px;
+  background: rgba(99, 102, 241, 0.08);
+  margin: 1.25rem 0;
+}
+
+/* ── Overlay detail rows ── */
+.ex-overlay-details {
+  display: flex;
+  gap: 2rem;
+}
+
+.ex-overlay-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ex-overlay-detail-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #9ca3af;
+}
+
+.ex-overlay-detail-value {
+  font-size: 0.875rem;
+  font-weight: 550;
+  color: #1e1b4b;
+}
+
+/* ── Overlay dimension pill ── */
+.ex-overlay-dim-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ex-overlay-dim-pill {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 4px 14px;
+  border-radius: 100px;
+  border: 1px solid;
+}
+
+/* ── Empty state ── */
+.ex-empty {
+  text-align: center;
+  padding: 4rem 1rem;
+}
+
+.ex-empty-text {
+  font-size: 0.9375rem;
+  font-weight: 450;
+  color: #9ca3af;
+}
+
+/* ══════════════════════════════════════════
+   Responsive
+   ══════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  .ex-header-title {
+    font-size: 1.4rem;
+  }
+
+  .ex-grid {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  }
+
+  .ex-overlay {
+    width: 100%;
+  }
+
+  .ex-overlay-cover {
+    height: 180px;
+  }
+
+  .ex-domain-header {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .ex-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .ex-card-body {
+    padding: 10px 12px 14px;
+  }
+
+  .ex-card-title {
+    font-size: 0.75rem;
+  }
+}
+
+/* ══════════════════════════════════════════
+   Reduced Motion
+   ══════════════════════════════════════════ */
+
+@media (prefers-reduced-motion: reduce) {
+  .ex-overlay,
+  .ex-overlay-backdrop {
+    animation: none;
+  }
+
+  .ex-card {
+    transition: none;
+  }
+}

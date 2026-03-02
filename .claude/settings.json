@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm create vite@latest . -- --template react-ts)",
+      "Bash(npm create vite@latest weguide-scaffold -- --template react-ts)",
+      "Bash(gh repo create lycee-national --public --source=. --remote=origin)"
+    ],
+    "additionalDirectories": [
+      "/Users/mazenalhammoud/weguide-platform-intelligence"
+    ]
+  }
+}

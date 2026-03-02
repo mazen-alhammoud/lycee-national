@@ -1,0 +1,640 @@
+/* ══════════════════════════════════════════
+   Growth Profile Page — Chart-centric design
+   ══════════════════════════════════════════ */
+
+/* ── Page header ── */
+.gr-header {
+  margin-bottom: 2rem;
+}
+
+.gr-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1e1b4b;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+
+.gr-subtitle {
+  font-size: 0.8125rem;
+  color: #9ca3af;
+  margin: 0.35rem 0 0;
+  font-weight: 450;
+}
+
+/* ── Section titles ── */
+.gr-section {
+  margin-bottom: 2.5rem;
+}
+
+.gr-section-title {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6366f1;
+  margin: 0 0 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.gr-section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(99, 102, 241, 0.12);
+}
+
+/* ══════════════════════════════════════════
+   Overview Chart (hero line chart)
+   ══════════════════════════════════════════ */
+
+.gr-overview-card {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(99, 102, 241, 0.08);
+  border-radius: 20px;
+  padding: 1.5rem 1.5rem 1rem;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.gr-overview-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.gr-overview-card__title {
+  font-size: 0.82rem;
+  font-weight: 650;
+  color: #1e1b4b;
+  margin: 0;
+}
+
+.gr-chart-wrap {
+  width: 100%;
+  overflow: hidden;
+}
+
+.gr-chart-wrap svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Legend */
+.gr-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(99, 102, 241, 0.06);
+}
+
+.gr-legend__item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: #6b7280;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.gr-legend__item:hover {
+  opacity: 0.7;
+}
+
+.gr-legend__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ══════════════════════════════════════════
+   Domain Cards Grid (Tier 2)
+   ══════════════════════════════════════════ */
+
+.gr-domains {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1rem;
+}
+
+.gr-domain-card {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(99, 102, 241, 0.08);
+  border-radius: 16px;
+  padding: 1.25rem;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.25s, border-color 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.gr-domain-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.1);
+}
+
+.gr-domain-card--expanded {
+  border-color: var(--domain-color, rgba(99, 102, 241, 0.25));
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--domain-color, #6366f1) 12%, transparent);
+}
+
+.gr-domain-card--insufficient {
+  opacity: 0.7;
+}
+
+.gr-domain-card__accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--domain-color, #6366f1);
+  border-radius: 16px 16px 0 0;
+}
+
+/* Domain card header row */
+.gr-domain-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.25rem;
+}
+
+.gr-domain-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.gr-domain-label {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--domain-color, #6366f1);
+  margin: 0;
+}
+
+.gr-domain-name {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #1e1b4b;
+  margin: 0.15rem 0 0;
+  line-height: 1.3;
+}
+
+/* Score + delta */
+.gr-domain-score-block {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.gr-domain-score {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #1e1b4b;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.gr-domain-delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.65rem;
+  font-weight: 650;
+  margin-top: 3px;
+  padding: 1px 6px;
+  border-radius: 100px;
+}
+
+.gr-domain-delta--up {
+  color: #059669;
+  background: rgba(5, 150, 105, 0.08);
+}
+
+.gr-domain-delta--flat {
+  color: #9ca3af;
+  background: rgba(156, 163, 175, 0.08);
+}
+
+/* Mini sparkline inside domain card */
+.gr-sparkline-wrap {
+  margin: 0.5rem 0 0.25rem;
+}
+
+.gr-sparkline-wrap svg {
+  width: 100%;
+  height: 48px;
+  display: block;
+}
+
+/* Insufficient badge */
+.gr-insufficient-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #d97706;
+  background: rgba(217, 119, 6, 0.08);
+  padding: 2px 8px;
+  border-radius: 100px;
+  margin-top: 0.35rem;
+}
+
+/* Expand hint */
+.gr-expand-hint {
+  font-size: 0.6rem;
+  color: #b4b9c4;
+  text-align: center;
+  margin-top: 0.5rem;
+  font-weight: 500;
+}
+
+/* ══════════════════════════════════════════
+   Skill Detail Panel (Tier 1 evidence)
+   ══════════════════════════════════════════ */
+
+.gr-skills-panel {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.gr-skill-row {
+  display: grid;
+  grid-template-columns: 34px 1fr 28px 1fr 44px;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.65rem;
+  background: rgba(248, 249, 252, 0.9);
+  border: 1px solid rgba(99, 102, 241, 0.05);
+  border-radius: 10px;
+  transition: background 0.15s;
+}
+
+.gr-skill-row:hover {
+  background: rgba(238, 242, 255, 0.7);
+}
+
+.gr-skill-id {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--domain-color, #6366f1);
+  font-variant-numeric: tabular-nums;
+}
+
+.gr-skill-name {
+  font-size: 0.72rem;
+  font-weight: 550;
+  color: #1e1b4b;
+  line-height: 1.3;
+}
+
+/* Level badge */
+.gr-level {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+.gr-level--A {
+  background: rgba(251, 191, 36, 0.12);
+  color: #b45309;
+}
+
+.gr-level--B {
+  background: rgba(99, 102, 241, 0.1);
+  color: #4f46e5;
+}
+
+.gr-level--C {
+  background: rgba(5, 150, 105, 0.1);
+  color: #047857;
+}
+
+/* Score bar */
+.gr-score-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.gr-score-bar__track {
+  height: 6px;
+  background: rgba(99, 102, 241, 0.06);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.gr-score-bar__fill {
+  height: 100%;
+  border-radius: 3px;
+  background: var(--domain-color, #6366f1);
+  transition: width 0.6s ease;
+}
+
+.gr-score-bar__meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.58rem;
+  font-weight: 500;
+  color: #9ca3af;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Skill trend icon */
+.gr-skill-trend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Trend arrows */
+.gr-trend { display: inline-flex; align-items: center; }
+.gr-trend--rising { color: #059669; }
+.gr-trend--stable { color: #9ca3af; }
+.gr-trend--declining { color: #dc2626; }
+
+/* ══════════════════════════════════════════
+   Cross-Domain Patterns (Tier 3)
+   ══════════════════════════════════════════ */
+
+.gr-patterns {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.gr-pattern-card {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(99, 102, 241, 0.08);
+  border-radius: 16px;
+  padding: 1.25rem;
+}
+
+.gr-pattern-card--wide {
+  grid-column: 1 / -1;
+}
+
+.gr-pattern-card__title {
+  font-size: 0.75rem;
+  font-weight: 650;
+  color: #1e1b4b;
+  margin: 0 0 0.75rem;
+}
+
+.gr-pattern-card__desc {
+  font-size: 0.7rem;
+  color: #9ca3af;
+  margin: -0.25rem 0 0.75rem;
+  line-height: 1.4;
+}
+
+/* Interest–Performance qualitative alignment */
+.gr-alignment {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.gr-alignment__row {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.gr-alignment__label {
+  font-size: 0.62rem;
+  font-weight: 650;
+  color: var(--domain-color, #6366f1);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.gr-alignment__qual {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gr-alignment__icon {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.gr-alignment__text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.gr-alignment__qual-label {
+  font-size: 0.68rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.gr-alignment__qual-desc {
+  font-size: 0.58rem;
+  font-weight: 400;
+  color: #9ca3af;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Velocity chart area */
+.gr-velocity-chart-wrap {
+  width: 100%;
+}
+
+.gr-velocity-chart-wrap svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Qualitative banner (coherence header) */
+.gr-qual-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--qual-color, #6366f1) 6%, transparent);
+  border: 1px solid color-mix(in srgb, var(--qual-color, #6366f1) 12%, transparent);
+}
+
+.gr-qual-banner__label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--qual-color, #6366f1);
+}
+
+.gr-qual-banner__desc {
+  font-size: 0.68rem;
+  font-weight: 400;
+  color: #6b7280;
+  line-height: 1.4;
+}
+
+/* ══════════════════════════════════════════
+   Synthesis (Tier 4)
+   ══════════════════════════════════════════ */
+
+.gr-synth-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+/* Radar chart */
+.gr-radar-card {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(99, 102, 241, 0.08);
+  border-radius: 16px;
+  padding: 1.25rem;
+}
+
+.gr-radar-card__title {
+  font-size: 0.75rem;
+  font-weight: 650;
+  color: #1e1b4b;
+  margin: 0 0 0.5rem;
+  text-align: center;
+}
+
+.gr-radar-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.gr-radar-wrap svg {
+  display: block;
+}
+
+/* Synthesis metric cards */
+.gr-synth-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.gr-synth-card {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(99, 102, 241, 0.08);
+  border-radius: 16px;
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.gr-synth-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.gr-synth-card__label {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #9ca3af;
+  margin: 0;
+}
+
+.gr-synth-card__qual {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gr-synth-card__icon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.gr-synth-card__qual-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.gr-synth-card__desc {
+  font-size: 0.68rem;
+  font-weight: 400;
+  color: #6b7280;
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* ══════════════════════════════════════════
+   Responsive
+   ══════════════════════════════════════════ */
+
+@media (max-width: 900px) {
+  .gr-patterns {
+    grid-template-columns: 1fr;
+  }
+
+  .gr-synth-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .gr-domains {
+    grid-template-columns: 1fr;
+  }
+
+  .gr-skill-row {
+    grid-template-columns: 30px 1fr;
+    gap: 0.4rem;
+    padding: 0.4rem;
+  }
+
+  .gr-skill-row > :nth-child(3),
+  .gr-skill-row > :nth-child(4),
+  .gr-skill-row > :nth-child(5) {
+    grid-column: 1 / -1;
+  }
+}

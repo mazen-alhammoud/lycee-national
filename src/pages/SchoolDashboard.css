@@ -1,0 +1,1178 @@
+/* ══════════════════════════════════════════
+   School Dashboard — sc-* prefix
+   ══════════════════════════════════════════ */
+
+/* ── Banner ── */
+.sc-banner {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  padding: 2rem 2.5rem;
+  background: linear-gradient(135deg, #eef2ff 0%, #dbeafe 40%, #e0e7ff 100%);
+  border: 1px solid rgba(99, 102, 241, 0.1);
+}
+
+.sc-banner__dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(99, 102, 241, 0.2) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 80% 70% at 85% 25%, black 20%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 85% 25%, black 20%, transparent 70%);
+  pointer-events: none;
+}
+
+.sc-banner__glow {
+  position: absolute;
+  top: -50%;
+  right: -5%;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.sc-banner__content {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.sc-banner__logo {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.sc-banner__title {
+  font-size: 1.5rem;
+  font-weight: 750;
+  color: #1e1b4b;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+.sc-banner__sub {
+  margin: 4px 0 0;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: rgba(55, 48, 100, 0.55);
+}
+
+/* ── Stat Cards ── */
+.sc-stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.875rem;
+  margin-top: 1.25rem;
+}
+
+.sc-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(99, 102, 241, 0.08);
+  border-radius: 16px;
+  padding: 1.125rem 1.25rem;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.sc-stat-card:hover {
+  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.1);
+  transform: translateY(-2px);
+}
+
+.sc-stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.sc-stat-info {
+  min-width: 0;
+}
+
+.sc-stat-value {
+  font-size: 1.35rem;
+  font-weight: 750;
+  color: #1e1b4b;
+  letter-spacing: -0.02em;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.sc-stat-label {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: #9ca3af;
+  margin: 2px 0 0;
+}
+
+/* ── Shared Card ── */
+.sc-card {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(99, 102, 241, 0.08);
+  border-radius: 16px;
+  padding: 1.25rem;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: box-shadow 0.2s;
+}
+
+.sc-card:hover {
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.08);
+}
+
+.sc-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #1e1b4b;
+  letter-spacing: -0.01em;
+  margin: 0 0 1rem;
+}
+
+/* ── Mid Row ── */
+.sc-mid-row {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 0.875rem;
+  margin-top: 0.875rem;
+}
+
+/* ── Domain Bars ── */
+.sc-domain-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sc-domain-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sc-domain-bar-label {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  width: 60px;
+  flex-shrink: 0;
+  letter-spacing: 0.02em;
+}
+
+.sc-domain-bar-track {
+  flex: 1;
+  height: 8px;
+  background: rgba(99, 102, 241, 0.06);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.sc-domain-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.6s ease;
+}
+
+.sc-domain-bar-value {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #1e1b4b;
+  width: 28px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Top Performers ── */
+.sc-top-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.sc-top-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(99, 102, 241, 0.05);
+}
+
+.sc-top-row:last-child {
+  border-bottom: none;
+}
+
+.sc-top-rank {
+  font-size: 0.8125rem;
+  font-weight: 800;
+  width: 24px;
+  text-align: center;
+}
+
+.sc-top-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.sc-top-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.sc-top-name {
+  font-size: 0.8125rem;
+  font-weight: 650;
+  color: #1e1b4b;
+  margin: 0;
+}
+
+.sc-top-meta {
+  font-size: 0.6875rem;
+  font-weight: 450;
+  color: #9ca3af;
+}
+
+.sc-top-score {
+  font-size: 1.1rem;
+  font-weight: 750;
+  color: #6366f1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Student Roster ── */
+.sc-roster-section {
+  margin-top: 1.5rem;
+}
+
+.sc-roster-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.sc-section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1e1b4b;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.sc-section-count {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: #6366f1;
+  background: rgba(99, 102, 241, 0.08);
+  padding: 2px 10px;
+  border-radius: 100px;
+}
+
+.sc-roster-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sc-search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(99, 102, 241, 0.12);
+  border-radius: 10px;
+  padding: 6px 12px;
+  color: #9ca3af;
+  transition: border-color 0.2s;
+}
+
+.sc-search-wrap:focus-within {
+  border-color: rgba(99, 102, 241, 0.3);
+}
+
+.sc-search-input {
+  border: none;
+  background: transparent;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #1e1b4b;
+  outline: none;
+  width: 160px;
+}
+
+.sc-search-input::placeholder {
+  color: #c7d2fe;
+}
+
+.sc-grade-filters {
+  display: flex;
+  gap: 4px;
+}
+
+.sc-grade-chip {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 100px;
+  border: 1px solid rgba(99, 102, 241, 0.12);
+  background: transparent;
+  color: #6b7280;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.sc-grade-chip:hover {
+  background: rgba(99, 102, 241, 0.06);
+  color: #4f46e5;
+}
+
+.sc-grade-chip--active {
+  background: rgba(99, 102, 241, 0.1);
+  color: #4f46e5;
+  border-color: rgba(99, 102, 241, 0.25);
+}
+
+/* ── Roster Grid ── */
+.sc-roster-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 0.875rem;
+}
+
+/* ── Student Card ── */
+.sc-student-card {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(99, 102, 241, 0.08);
+  border-radius: 16px;
+  padding: 16px 18px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: box-shadow 0.2s, transform 0.2s;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sc-student-card:hover {
+  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.1);
+  transform: translateY(-2px);
+}
+
+.sc-student-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sc-student-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.sc-student-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.sc-student-name {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #1e1b4b;
+  letter-spacing: -0.01em;
+  margin: 0 0 4px;
+}
+
+.sc-student-badges-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sc-grade-badge {
+  font-size: 0.5625rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #6366f1;
+  background: rgba(99, 102, 241, 0.08);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.sc-trend-badge {
+  font-size: 0.5625rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: capitalize;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.sc-student-score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.sc-student-score-num {
+  font-size: 1.25rem;
+  font-weight: 750;
+  line-height: 1;
+}
+
+.sc-student-score-label {
+  font-size: 0.5625rem;
+  font-weight: 600;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ── Mini Domain Bars ── */
+.sc-mini-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.sc-mini-bar-track {
+  height: 4px;
+  background: rgba(99, 102, 241, 0.05);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.sc-mini-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.5s ease;
+}
+
+/* ── Student Bottom ── */
+.sc-student-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sc-student-top-domain {
+  font-size: 0.5625rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 6px;
+}
+
+.sc-student-counts {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sc-student-counts span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: #6b7280;
+}
+
+/* ── Empty State ── */
+.sc-empty {
+  grid-column: 1 / -1;
+  padding: 3rem 1.5rem;
+  text-align: center;
+}
+
+.sc-empty-text {
+  font-size: 0.875rem;
+  font-weight: 450;
+  color: #9ca3af;
+  margin: 0;
+}
+
+/* ── Growth Section ── */
+.sc-growth-section {
+  margin-top: 1.25rem;
+}
+
+.sc-growth-wrap {
+  margin-top: 0.25rem;
+}
+
+/* ══════════════════════════════════════════
+   Section Layouts (new analytics sections)
+   ══════════════════════════════════════════ */
+
+.sc-section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.12), transparent);
+  margin: 2rem 0 0.5rem;
+}
+
+.sc-section-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 1rem;
+}
+
+.sc-section-subtitle {
+  font-size: 0.75rem;
+  font-weight: 450;
+  color: #9ca3af;
+  margin: 2px 0 0;
+}
+
+.sc-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.875rem;
+  margin-top: 0.875rem;
+}
+
+.sc-three-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.875rem;
+}
+
+/* ── At-Risk Alert ── */
+.sc-alert-card {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(239, 68, 68, 0.12);
+  border-left: 4px solid #ef4444;
+  border-radius: 16px;
+  padding: 1.25rem;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.sc-alert-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 0.75rem;
+}
+
+.sc-alert-count {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #ef4444;
+  line-height: 1;
+}
+
+.sc-alert-label {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #1e1b4b;
+  margin: 0;
+}
+
+.sc-alert-sub {
+  font-size: 0.6875rem;
+  font-weight: 450;
+  color: #9ca3af;
+}
+
+.sc-alert-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.sc-alert-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(239, 68, 68, 0.06);
+}
+
+.sc-alert-item:last-child {
+  border-bottom: none;
+}
+
+.sc-alert-name {
+  flex: 1;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #1e1b4b;
+}
+
+.sc-alert-index {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #ef4444;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Grade Distribution (Donut) ── */
+.sc-distrib-layout {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.sc-donut-wrap {
+  flex-shrink: 0;
+}
+
+.sc-distrib-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sc-distrib-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sc-distrib-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.sc-distrib-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #1e1b4b;
+}
+
+.sc-distrib-count {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #6b7280;
+  font-variant-numeric: tabular-nums;
+  margin-left: auto;
+}
+
+/* ── Cohort Chart ── */
+.sc-cohort-wrap {
+  margin-top: 0.25rem;
+}
+
+.sc-cohort-legend {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 0.5rem;
+  justify-content: center;
+}
+
+.sc-cohort-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: #6b7280;
+}
+
+.sc-cohort-legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+/* ── Domain Heatmap ── */
+.sc-heatmap-wrap {
+  margin-top: 0.25rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ── Studio Completion ── */
+.sc-completion-overall {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 1rem;
+}
+
+.sc-completion-big-label {
+  font-size: 1.5rem;
+  font-weight: 750;
+  color: #6366f1;
+  font-variant-numeric: tabular-nums;
+  min-width: 48px;
+}
+
+.sc-completion-track {
+  flex: 1;
+  height: 12px;
+  background: rgba(99, 102, 241, 0.06);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.sc-completion-fill {
+  height: 100%;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  transition: width 0.6s ease;
+}
+
+.sc-completion-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sc-completion-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sc-completion-name {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: #1e1b4b;
+  width: 120px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sc-completion-bar-track {
+  flex: 1;
+  height: 5px;
+  background: rgba(99, 102, 241, 0.06);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.sc-completion-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: #6366f1;
+  transition: width 0.5s ease;
+}
+
+.sc-completion-pct {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: #6366f1;
+  width: 32px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Activity Feed ── */
+.sc-feed-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.sc-feed-item {
+  display: flex;
+  gap: 12px;
+}
+
+.sc-feed-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 12px;
+}
+
+.sc-feed-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.sc-feed-connector {
+  width: 2px;
+  flex: 1;
+  min-height: 14px;
+  background: rgba(99, 102, 241, 0.1);
+  border-radius: 1px;
+}
+
+.sc-feed-content {
+  flex: 1;
+  min-width: 0;
+  padding-bottom: 12px;
+}
+
+.sc-feed-student {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #6366f1;
+}
+
+.sc-feed-desc {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #1e1b4b;
+  margin: 1px 0 0;
+}
+
+.sc-feed-date {
+  font-size: 0.625rem;
+  font-weight: 450;
+  color: #9ca3af;
+  margin: 2px 0 0;
+}
+
+/* ── Counselor Workload ── */
+.sc-workload-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sc-workload-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(248, 249, 252, 0.6);
+  border: 1px solid rgba(99, 102, 241, 0.06);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.sc-workload-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: rgba(99, 102, 241, 0.08);
+  color: #6366f1;
+  flex-shrink: 0;
+}
+
+.sc-workload-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.sc-workload-name {
+  font-size: 0.8125rem;
+  font-weight: 650;
+  color: #1e1b4b;
+  margin: 0;
+}
+
+.sc-workload-stats {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.sc-workload-stat {
+  font-size: 0.625rem;
+  font-weight: 600;
+  color: #6b7280;
+}
+
+.sc-workload-pending {
+  font-size: 0.8125rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.sc-workload-pending--warn {
+  color: #f59e0b;
+}
+
+/* ── University Match Overview ── */
+.sc-match-stats {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 1rem;
+}
+
+.sc-match-stat {
+  flex: 1;
+  text-align: center;
+  padding: 12px 8px;
+  border-radius: 12px;
+}
+
+.sc-match-stat-count {
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.sc-match-stat-label {
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+.sc-match-bar {
+  display: flex;
+  height: 10px;
+  border-radius: 5px;
+  overflow: hidden;
+  gap: 2px;
+}
+
+.sc-match-segment {
+  height: 100%;
+  transition: width 0.5s ease;
+}
+
+.sc-match-segment:first-child {
+  border-radius: 5px 0 0 5px;
+}
+
+.sc-match-segment:last-child {
+  border-radius: 0 5px 5px 0;
+}
+
+/* ── Readiness Scores ── */
+.sc-readiness-header {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.sc-readiness-avg {
+  text-align: center;
+}
+
+.sc-readiness-avg-label {
+  font-size: 0.625rem;
+  font-weight: 600;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-top: 4px;
+}
+
+.sc-readiness-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: 8px;
+}
+
+.sc-readiness-student {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.sc-readiness-name {
+  font-size: 0.5625rem;
+  font-weight: 600;
+  color: #6b7280;
+  text-align: center;
+  line-height: 1.2;
+  max-width: 72px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── Major Fit Distribution ── */
+.sc-major-bar-label {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  width: 160px;
+  flex-shrink: 0;
+  color: #1e1b4b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sc-major-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sc-major-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sc-major-bar-track {
+  flex: 1;
+  height: 8px;
+  background: rgba(99, 102, 241, 0.06);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.sc-major-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  background: #6366f1;
+  transition: width 0.6s ease;
+}
+
+.sc-major-bar-value {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #1e1b4b;
+  width: 28px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ══════════════════════════════════════════
+   Responsive
+   ══════════════════════════════════════════ */
+
+@media (max-width: 1024px) {
+  .sc-stats-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .sc-mid-row,
+  .sc-two-col {
+    grid-template-columns: 1fr;
+  }
+
+  .sc-three-col {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .sc-banner {
+    padding: 1.5rem;
+    border-radius: 16px;
+  }
+
+  .sc-banner__title {
+    font-size: 1.25rem;
+  }
+
+  .sc-stats-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .sc-mid-row,
+  .sc-two-col {
+    grid-template-columns: 1fr;
+  }
+
+  .sc-three-col {
+    grid-template-columns: 1fr;
+  }
+
+  .sc-roster-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .sc-roster-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sc-heatmap-wrap {
+    overflow-x: auto;
+  }
+
+  .sc-distrib-layout {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .sc-match-stats {
+    flex-direction: column;
+  }
+
+  .sc-completion-name {
+    width: 90px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sc-banner {
+    padding: 1.25rem;
+  }
+
+  .sc-banner__logo {
+    display: none;
+  }
+
+  .sc-stats-row {
+    grid-template-columns: 1fr;
+  }
+
+  .sc-roster-controls {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .sc-search-input {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-domain-bar-fill,
+  .sc-mini-bar-fill,
+  .sc-completion-fill,
+  .sc-completion-bar-fill,
+  .sc-major-bar-fill,
+  .sc-match-segment {
+    transition: none;
+  }
+}

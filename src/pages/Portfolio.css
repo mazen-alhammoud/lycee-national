@@ -1,0 +1,354 @@
+/* ══════════════════════════════════════════
+   PORTFOLIO PAGE — pf-* prefix
+   ══════════════════════════════════════════ */
+
+/* ── Header ── */
+.pf-header {
+  margin-bottom: 2rem;
+}
+
+.pf-title {
+  font-size: 1.5rem;
+  font-weight: 750;
+  color: #1e1b4b;
+  letter-spacing: -0.025em;
+  margin: 0 0 4px;
+}
+
+.pf-subtitle {
+  font-size: 0.8125rem;
+  font-weight: 450;
+  color: #9ca3af;
+  margin: 0;
+}
+
+/* ── Sections ── */
+.pf-section {
+  margin-bottom: 2.5rem;
+}
+
+.pf-section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1e1b4b;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+}
+
+.pf-section-title svg {
+  color: #6366f1;
+  flex-shrink: 0;
+}
+
+/* ══════════════════════════════════════════
+   PROJECTS
+   ══════════════════════════════════════════ */
+
+.pf-projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+.pf-project-card {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(99, 102, 241, 0.06);
+  border-radius: 16px;
+  overflow: hidden;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.pf-project-card:hover {
+  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.08);
+  transform: translateY(-2px);
+}
+
+.pf-project-thumb {
+  height: 220px;
+  overflow: hidden;
+}
+
+.pf-project-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pf-project-body {
+  padding: 18px 20px 20px;
+}
+
+.pf-project-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.pf-project-studio {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.pf-project-date {
+  font-size: 0.6875rem;
+  font-weight: 450;
+  color: #9ca3af;
+}
+
+.pf-project-title {
+  font-size: 0.9375rem;
+  font-weight: 650;
+  color: #1e1b4b;
+  letter-spacing: -0.01em;
+  margin: 0 0 6px;
+}
+
+.pf-project-desc {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: #6b7280;
+  line-height: 1.55;
+  margin: 0 0 14px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.pf-project-footer {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pf-project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pf-project-tag {
+  font-size: 0.625rem;
+  font-weight: 600;
+  color: #6366f1;
+  background: rgba(99, 102, 241, 0.06);
+  padding: 3px 8px;
+  border-radius: 6px;
+  letter-spacing: 0.02em;
+}
+
+.pf-project-status {
+  flex-shrink: 0;
+  font-size: 0.625rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 8px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.pf-project-status--submitted {
+  color: #059669;
+  background: rgba(5, 150, 105, 0.08);
+}
+
+.pf-project-status--in-progress {
+  color: #f59e0b;
+  background: rgba(245, 158, 11, 0.08);
+}
+
+.pf-project-status--draft {
+  color: #9ca3af;
+  background: rgba(156, 163, 175, 0.08);
+}
+
+/* ══════════════════════════════════════════
+   ACHIEVEMENTS
+   ══════════════════════════════════════════ */
+
+.pf-achievements {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.pf-badge-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(99, 102, 241, 0.06);
+  border-radius: 14px;
+  padding: 18px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: box-shadow 0.2s;
+}
+
+.pf-badge-card:hover {
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--badge-color, #6366f1) 8%, transparent);
+}
+
+.pf-badge-icon {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--badge-color, #6366f1) 8%, transparent);
+}
+
+.pf-badge-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.pf-badge-title {
+  font-size: 0.8125rem;
+  font-weight: 650;
+  color: #1e1b4b;
+  letter-spacing: -0.01em;
+  margin: 0 0 3px;
+}
+
+.pf-badge-desc {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: #6b7280;
+  line-height: 1.45;
+  margin: 0 0 8px;
+}
+
+.pf-badge-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pf-badge-domain {
+  font-size: 0.5625rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--badge-color, #6366f1);
+  background: color-mix(in srgb, var(--badge-color, #6366f1) 8%, transparent);
+  padding: 2px 7px;
+  border-radius: 5px;
+}
+
+.pf-badge-date {
+  font-size: 0.625rem;
+  font-weight: 450;
+  color: #9ca3af;
+}
+
+/* ══════════════════════════════════════════
+   TIMELINE
+   ══════════════════════════════════════════ */
+
+.pf-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.pf-tl-item {
+  display: flex;
+  gap: 16px;
+  min-height: 80px;
+}
+
+.pf-tl-line-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 32px;
+}
+
+.pf-tl-dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.pf-tl-line {
+  width: 2px;
+  flex: 1;
+  background: rgba(99, 102, 241, 0.08);
+  border-radius: 1px;
+  min-height: 16px;
+}
+
+.pf-tl-content {
+  flex: 1;
+  padding-bottom: 24px;
+  min-width: 0;
+}
+
+.pf-tl-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.pf-tl-date {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: #9ca3af;
+  font-variant-numeric: tabular-nums;
+}
+
+.pf-tl-studio {
+  font-size: 0.625rem;
+  font-weight: 600;
+  color: #6366f1;
+  background: rgba(99, 102, 241, 0.06);
+  padding: 2px 8px;
+  border-radius: 5px;
+  letter-spacing: 0.02em;
+}
+
+.pf-tl-title {
+  font-size: 0.875rem;
+  font-weight: 650;
+  color: #1e1b4b;
+  letter-spacing: -0.01em;
+  margin: 0 0 4px;
+}
+
+.pf-tl-desc {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: #6b7280;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .pf-projects {
+    grid-template-columns: 1fr;
+  }
+
+  .pf-achievements {
+    grid-template-columns: 1fr;
+  }
+}
